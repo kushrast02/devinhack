@@ -326,7 +326,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-zinc-50 text-zinc-900">
+    <div className="flex min-h-screen flex-col text-zinc-100">
       <HeaderBar
         mode={mode}
         onModeChange={setMode}

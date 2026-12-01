@@ -33,8 +33,8 @@ export default function PnlControls({ pnl, onChange }: PnlControlsProps) {
   const headroom = baselineEbitda - pnl.targetEbitda;
 
   return (
-    <section className="rounded-md border border-zinc-200 bg-white p-4">
-      <h2 className="mb-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-600">
+    <section className="glass rounded-2xl p-5">
+      <h2 className="mb-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400">
         <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />
         Target P&amp;L Assumptions
       </h2>
@@ -45,11 +45,11 @@ export default function PnlControls({ pnl, onChange }: PnlControlsProps) {
           return (
             <div key={key}>
               <div className="mb-1 flex items-center justify-between gap-2">
-                <label htmlFor={id} className="text-xs font-medium text-zinc-700">
+                <label htmlFor={id} className="text-xs font-medium text-zinc-300">
                   {label}
                 </label>
-                <div className="flex items-center rounded border border-zinc-300 focus-within:border-[#0F172A] focus-within:ring-1 focus-within:ring-[#0F172A]">
-                  <span className="pl-2 text-xs text-zinc-400">£</span>
+                <div className="flex items-center rounded-lg border border-white/10 bg-black/30 focus-within:border-red-400/60 focus-within:ring-2 focus-within:ring-red-500/20">
+                  <span className="pl-2 text-xs text-zinc-500">£</span>
                   <input
                     id={id}
                     type="number"
@@ -59,7 +59,7 @@ export default function PnlControls({ pnl, onChange }: PnlControlsProps) {
                     step={step}
                     value={pnl[key]}
                     onChange={(e) => update(key, e.target.valueAsNumber, min, max)}
-                    className="w-28 bg-transparent px-1.5 py-1 text-right font-mono text-xs tabular-nums text-zinc-900 focus:outline-none"
+                    className="w-28 bg-transparent px-1.5 py-1 text-right font-mono text-xs tabular-nums text-zinc-100 focus:outline-none"
                   />
                 </div>
               </div>
@@ -71,21 +71,21 @@ export default function PnlControls({ pnl, onChange }: PnlControlsProps) {
                 step={step}
                 value={pnl[key]}
                 onChange={(e) => update(key, e.target.valueAsNumber, min, max)}
-                className="h-1 w-full cursor-pointer accent-[#0F172A]"
+                className="h-1 w-full cursor-pointer accent-red-500"
               />
             </div>
           );
         })}
       </div>
 
-      <dl className="mt-4 grid grid-cols-2 gap-2 border-t border-zinc-100 pt-3 text-xs">
+      <dl className="mt-4 grid grid-cols-2 gap-2 border-t border-white/[0.06] pt-3 text-xs">
         <div>
           <dt className="text-zinc-500">Baseline EBITDA</dt>
-          <dd className="font-mono font-semibold tabular-nums text-zinc-900">{gbp.format(baselineEbitda)}</dd>
+          <dd className="font-mono font-semibold tabular-nums text-white">{gbp.format(baselineEbitda)}</dd>
         </div>
         <div>
           <dt className="text-zinc-500">Headroom vs Target</dt>
-          <dd className={`font-mono font-semibold tabular-nums ${headroom >= 0 ? "text-[#059669]" : "text-[#DC2626]"}`}>
+          <dd className={`font-mono font-semibold tabular-nums ${headroom >= 0 ? "text-emerald-400" : "text-red-400"}`}>
             {headroom >= 0 ? "+" : ""}
             {gbp.format(headroom)}
           </dd>

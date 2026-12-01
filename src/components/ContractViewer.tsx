@@ -41,8 +41,8 @@ function clauseStatus(clauseId: string, rules: ContractRules): ClauseStatus {
   }
 }
 
-const REMOVED = "line-through text-red-600 bg-red-50";
-const INSERTED = "font-medium text-emerald-700 bg-emerald-50";
+const REMOVED = "line-through decoration-red-400/70 text-red-300/80 bg-red-500/10 rounded-sm px-0.5";
+const INSERTED = "font-medium text-emerald-300 bg-emerald-500/15 rounded-sm px-0.5";
 
 function RedlineDiff({ clause }: { clause: ContractClause }) {
   const { v1Text, v2RemovedText: removed, v2AddedText: added } = clause;
@@ -67,7 +67,7 @@ function RuleChip({ label, value, hardened }: { label: string; value: string; ha
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-[11px] ${
-        hardened ? "border-emerald-200 bg-emerald-50 text-[#059669]" : "border-zinc-200 bg-white text-zinc-600"
+        hardened ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300" : "border-white/10 bg-white/[0.03] text-zinc-300"
       }`}
     >
       <span className="font-medium text-zinc-500">{label}:</span>
@@ -78,9 +78,9 @@ function RuleChip({ label, value, hardened }: { label: string; value: string; ha
 
 function StatusBadge({ tone, icon, children }: { tone: "red" | "amber" | "emerald"; icon: ReactNode; children: ReactNode }) {
   const styles = {
-    red: "border-red-300 bg-red-50 text-[#DC2626]",
-    amber: "border-amber-300 bg-amber-50 text-[#D97706]",
-    emerald: "border-emerald-300 bg-emerald-50 text-[#059669]",
+    red: "border-red-500/40 bg-red-500/10 text-red-300",
+    amber: "border-amber-500/40 bg-amber-500/10 text-amber-300",
+    emerald: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300",
   }[tone];
   return (
     <span
@@ -109,23 +109,23 @@ function ClauseCard({
   const vulnerable = round >= 1 && status !== "patched";
   const surface = vulnerable
     ? status === "partial"
-      ? "border-amber-300 bg-amber-50/40"
-      : "border-red-300 bg-red-50/60"
+      ? "border-amber-500/30 bg-amber-500/[0.06]"
+      : "border-red-500/30 bg-red-500/[0.06] shadow-[0_0_24px_-12px_rgba(239,68,68,0.6)]"
     : showRedline
-      ? "border-emerald-200 bg-white"
-      : "border-zinc-200 bg-white";
+      ? "border-emerald-500/30 bg-emerald-500/[0.04]"
+      : "border-white/[0.07] bg-white/[0.02]";
 
   return (
     <button
       type="button"
       onClick={onSelect}
       aria-pressed={selected}
-      className={`w-full rounded-md border p-3 text-left transition-shadow hover:shadow-sm ${surface} ${
-        selected ? "ring-2 ring-[#0F172A] ring-offset-1" : ""
+      className={`w-full rounded-xl border p-3.5 text-left transition-all hover:border-white/20 ${surface} ${
+        selected ? "ring-2 ring-red-400/50 ring-offset-2 ring-offset-[#0b0d14]" : ""
       }`}
     >
       <div className="flex items-start justify-between gap-2">
-        <h3 className="text-sm font-semibold text-zinc-900">
+        <h3 className="text-sm font-semibold text-zinc-100">
           <span className="mr-1.5 font-mono tabular-nums text-zinc-500">§{clause.id}</span>
           {clause.title}
         </h3>
@@ -146,7 +146,7 @@ function ClauseCard({
         )}
       </div>
       <div
-        className={`mt-2 font-serif text-[13px] leading-relaxed text-zinc-700 ${selected || showRedline ? "" : "line-clamp-3"}`}
+        className={`mt-2 font-serif text-[13px] leading-relaxed text-zinc-400 ${selected || showRedline ? "" : "line-clamp-3"}`}
       >
         {showRedline ? <RedlineDiff clause={clause} /> : <p>{clause.v1Text}</p>}
       </div>
@@ -175,8 +175,8 @@ export default function ContractViewer({
   ];
 
   return (
-    <section className="flex h-full flex-col rounded-md border border-zinc-200 bg-zinc-50">
-      <div className="flex flex-wrap items-end justify-between gap-2 border-b border-zinc-200 px-4 pt-3">
+    <section className="glass flex h-full flex-col overflow-hidden rounded-2xl">
+      <div className="flex flex-wrap items-end justify-between gap-2 border-b border-white/[0.06] px-4 pt-3">
         <div role="tablist" aria-label="Contract source" className="flex gap-4">
           {tabs.map(({ id, label, icon }) => {
             const active = id === tab;
@@ -188,7 +188,7 @@ export default function ContractViewer({
                 aria-selected={active}
                 onClick={() => setTab(id)}
                 className={`-mb-px inline-flex items-center gap-1.5 border-b-2 pb-2 text-xs font-semibold transition-colors ${
-                  active ? "border-[#0F172A] text-zinc-900" : "border-transparent text-zinc-500 hover:text-zinc-800"
+                  active ? "border-red-400 text-white" : "border-transparent text-zinc-500 hover:text-zinc-200"
                 }`}
               >
                 {icon}
@@ -197,7 +197,7 @@ export default function ContractViewer({
             );
           })}
         </div>
-        <span className="pb-2 text-[10px] font-medium uppercase tracking-widest text-zinc-400">
+        <span className="pb-2 text-[10px] font-medium uppercase tracking-widest text-zinc-500">
           Schedule 4: Earnout Consideration {round === 2 ? `(Redlined ${draftLabel ?? "V2"})` : "(Draft V1)"}
         </span>
       </div>
@@ -241,7 +241,7 @@ export default function ContractViewer({
           </div>
         ) : (
           <div className="flex h-full flex-col gap-2">
-            <label htmlFor="custom-earnout-text" className="text-xs font-medium text-zinc-600">
+            <label htmlFor="custom-earnout-text" className="text-xs font-medium text-zinc-400">
               Paste any earnout clause or schedule for the red team to attack
             </label>
             <textarea
@@ -250,7 +250,7 @@ export default function ContractViewer({
               onChange={(e) => onCustomClauseChange(e.target.value)}
               spellCheck={false}
               placeholder="SCHEDULE 4: EARNOUT CONSIDERATION…"
-              className="min-h-72 flex-1 resize-none rounded-md border border-zinc-300 bg-white p-3 font-mono text-[12px] leading-relaxed text-zinc-800 placeholder:text-zinc-400 focus:border-[#0F172A] focus:outline-none focus:ring-1 focus:ring-[#0F172A]"
+              className="min-h-72 flex-1 resize-none rounded-xl border border-white/10 bg-black/30 p-3 font-mono text-[12px] leading-relaxed text-zinc-200 placeholder:text-zinc-600 focus:border-red-400/60 focus:outline-none focus:ring-2 focus:ring-red-500/20"
             />
             <p className="font-mono text-[11px] tabular-nums text-zinc-500">
               {customClauseText.trim().length.toLocaleString("en-GB")} characters
@@ -259,12 +259,12 @@ export default function ContractViewer({
         )}
       </div>
 
-      <div className="border-t border-zinc-200 bg-white p-4">
+      <div className="border-t border-white/[0.06] bg-black/20 p-4">
         <button
           type="button"
           onClick={onRunRound1}
           disabled={ctaDisabled}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#DC2626] px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 px-4 py-3 text-sm font-semibold text-white shadow-[0_8px_30px_-6px_rgba(239,68,68,0.55)] ring-1 ring-red-300/20 transition-all hover:from-red-500 hover:to-rose-500 hover:shadow-[0_8px_36px_-4px_rgba(239,68,68,0.7)] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isLoading ? (
             <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden />

@@ -69,13 +69,13 @@ export default function AttackCards({
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <Swords className="h-4 w-4 text-red-600" />
+        <Swords className="h-4 w-4 text-red-400" />
         <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Buyer Attack Scenarios</h3>
         <span className="ml-auto text-xs text-zinc-500">{scenarios.length} vectors</span>
       </div>
 
       {scenarios.length === 0 && (
-        <div className="rounded-xl border border-dashed border-zinc-200 p-6 text-center text-sm text-zinc-400 dark:border-zinc-800">
+        <div className="rounded-xl border border-dashed border-zinc-200 p-6 text-center text-sm text-zinc-400 dark:border-white/10">
           No attacks simulated yet.
         </div>
       )}
@@ -92,7 +92,7 @@ export default function AttackCards({
         return (
           <div
             key={scenario.id}
-            className={`overflow-hidden rounded-xl border bg-white shadow-sm transition-colors dark:bg-zinc-950 ${
+            className={`overflow-hidden rounded-xl border bg-white shadow-sm transition-colors dark:bg-zinc-900/50 dark:backdrop-blur-xl ${
               patched && round === 2
                 ? "border-emerald-200 dark:border-emerald-900"
                 : "border-red-200 dark:border-red-900/60"

@@ -15,11 +15,11 @@ type Tone = "neutral" | "danger" | "warning" | "success";
 
 const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 });
 
-const toneStyles: Record<Tone, { value: string; accent: string; icon: string }> = {
-  neutral: { value: "text-zinc-900", accent: "bg-zinc-300", icon: "text-zinc-400" },
-  danger: { value: "text-[#DC2626]", accent: "bg-[#DC2626]", icon: "text-[#DC2626]" },
-  warning: { value: "text-[#D97706]", accent: "bg-[#D97706]", icon: "text-[#D97706]" },
-  success: { value: "text-[#059669]", accent: "bg-[#059669]", icon: "text-[#059669]" },
+const toneStyles: Record<Tone, { value: string; accent: string; icon: string; glow: string }> = {
+  neutral: { value: "text-white", accent: "from-zinc-400/60", icon: "text-zinc-500 bg-white/5", glow: "bg-white/5" },
+  danger: { value: "text-red-400", accent: "from-red-500", icon: "text-red-400 bg-red-500/10", glow: "bg-red-500/20" },
+  warning: { value: "text-amber-300", accent: "from-amber-400", icon: "text-amber-300 bg-amber-500/10", glow: "bg-amber-500/20" },
+  success: { value: "text-emerald-400", accent: "from-emerald-400", icon: "text-emerald-400 bg-emerald-500/10", glow: "bg-emerald-500/20" },
 };
 
 const TOTAL_CLAUSES = 4;
@@ -39,14 +39,15 @@ function KpiCard({
 }) {
   const s = toneStyles[tone];
   return (
-    <div className="relative overflow-hidden rounded-md border border-zinc-200 bg-white px-4 py-3 shadow-sm">
-      <span className={`absolute inset-y-0 left-0 w-1 ${s.accent}`} aria-hidden />
-      <div className="flex items-start justify-between gap-2">
-        <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">{label}</p>
-        <span className={s.icon}>{icon}</span>
+    <div className="glass relative overflow-hidden rounded-2xl px-5 py-4 transition-transform duration-300 hover:-translate-y-0.5">
+      <span className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${s.accent} to-transparent`} aria-hidden />
+      <span className={`pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full blur-3xl ${s.glow}`} aria-hidden />
+      <div className="relative flex items-start justify-between gap-2">
+        <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">{label}</p>
+        <span className={`rounded-lg p-1.5 ${s.icon}`}>{icon}</span>
       </div>
-      <p className={`mt-1 font-mono text-2xl font-semibold tabular-nums tracking-tight ${s.value}`}>{value}</p>
-      <p className="mt-0.5 text-xs text-zinc-500">{caption}</p>
+      <p className={`relative mt-2 font-mono text-[26px] font-semibold tabular-nums tracking-tight ${s.value}`}>{value}</p>
+      <p className="relative mt-1 text-xs text-zinc-500">{caption}</p>
     </div>
   );
 }

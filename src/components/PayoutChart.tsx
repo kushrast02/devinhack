@@ -27,8 +27,8 @@ interface ChartRow {
   v2: number | null;
 }
 
-const V1_COLOR = "#DC2626";
-const V2_COLOR = "#059669";
+const V1_COLOR = "#ef4444";
+const V2_COLOR = "#10b981";
 
 const formatCompact = (n: number) =>
   new Intl.NumberFormat("en-GB", {
@@ -86,7 +86,7 @@ export default function PayoutChart({
   const chartHeight = Math.max(260, data.length * (showV2 ? 56 : 44));
 
   return (
-    <div className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+    <div className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-white/[0.07] dark:bg-zinc-900/50 dark:backdrop-blur-xl">
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <BarChart3 className="h-4 w-4 text-zinc-500" />
@@ -113,11 +113,11 @@ export default function PayoutChart({
               barGap={2}
               barCategoryGap={showV2 ? "18%" : "28%"}
             >
-              <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e4e4e7" />
+              <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#27272a" />
               <XAxis
                 type="number"
                 tickFormatter={(v: number) => formatCompact(v)}
-                tick={{ fontSize: 11, fill: "#71717a" }}
+                tick={{ fontSize: 11, fill: "#a1a1aa" }}
                 axisLine={false}
                 tickLine={false}
               />
@@ -125,12 +125,12 @@ export default function PayoutChart({
                 type="category"
                 dataKey="name"
                 width={140}
-                tick={{ fontSize: 11, fill: "#52525b" }}
+                tick={{ fontSize: 11, fill: "#d4d4d8" }}
                 axisLine={false}
                 tickLine={false}
               />
               <Tooltip
-                cursor={{ fill: "rgba(113,113,122,0.08)" }}
+                cursor={{ fill: "rgba(255,255,255,0.04)" }}
                 formatter={(value) => formatFull(Number(value))}
                 contentStyle={{ fontSize: 12, borderRadius: 8 }}
               />

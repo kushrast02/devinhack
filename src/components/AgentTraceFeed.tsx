@@ -25,8 +25,8 @@ export default function AgentTraceFeed({ steps, isLoading }: AgentTraceFeedProps
   }, [steps.length]);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 shadow-lg">
-      <div className="flex items-center justify-between border-b border-zinc-800 bg-zinc-900 px-3 py-2">
+    <div className="overflow-hidden rounded-2xl border border-white/[0.07] bg-black/50 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+      <div className="flex items-center justify-between border-b border-white/[0.06] bg-white/[0.03] px-3 py-2">
         <div className="flex items-center gap-2">
           <div className="flex gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-red-500/80" />
